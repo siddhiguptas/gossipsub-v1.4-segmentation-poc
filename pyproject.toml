@@ -1,0 +1,18 @@
+[project]
+name = "gossipsub-large-messages-poc"
+version = "0.1.0"
+description = "Gossipsub 1.4 Large Message Segmentation — Proof of Concept"
+requires-python = ">=3.11"
+dependencies = [
+    "protobuf>=4.25.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"

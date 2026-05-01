@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: gossipsub-large-messages-poc
+Version: 0.1.0
+Summary: Gossipsub 1.4 Large Message Segmentation — Proof of Concept
+Requires-Python: >=3.11
+Requires-Dist: protobuf>=4.25.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.23; extra == "dev"

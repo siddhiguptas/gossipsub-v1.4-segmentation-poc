@@ -1,0 +1,16 @@
+README.md
+pyproject.toml
+gossipsub_large_messages_poc.egg-info/PKG-INFO
+gossipsub_large_messages_poc.egg-info/SOURCES.txt
+gossipsub_large_messages_poc.egg-info/dependency_links.txt
+gossipsub_large_messages_poc.egg-info/requires.txt
+gossipsub_large_messages_poc.egg-info/top_level.txt
+gossipsub_segmentation/__init__.py
+gossipsub_segmentation/buffer.py
+gossipsub_segmentation/config.py
+gossipsub_segmentation/segments.py
+gossipsub_segmentation/proto/__init__.py
+tests/test_benchmark.py
+tests/test_buffer.py
+tests/test_integration.py
+tests/test_segments.py

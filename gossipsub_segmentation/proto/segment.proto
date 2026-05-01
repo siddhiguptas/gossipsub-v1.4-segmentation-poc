@@ -1,0 +1,59 @@
+// Gossipsub 1.4 — Large Message Segmentation Extension
+//
+// Wire format for segmented messages. Designed to be registered in
+// the v1.3 extensions.proto as an experimental extension (4-byte
+// field number range).
+//
+// Spec reference: pubsub/gossipsub/extensions/extensions.proto
+// Field number convention: experimental extensions use > 0x200000
+// to ensure 4-byte varint encoding.
+
+syntax = "proto2";
+
+package gossipsub.segmentation;
+
+// A single segment of a larger message.
+// Self-describing: any segment contains enough metadata to initialize
+// a reassembly buffer regardless of arrival order.
+message SegmentedMessage {
+    // Unique identifier for this segment group (16 random bytes).
+    // Used to correlate segments belonging to the same original message.
+    required bytes group_id = 1;
+
+    // 0-indexed position of this segment within the group.
+    required uint32 segment_index = 2;
+
+    // Total number of segments in this group.
+    required uint32 total_segments = 3;
+
+    // The segment payload (at most segment_size bytes).
+    required bytes payload = 4;
+
+    // SHA-256 digest of `payload` for per-segment integrity verification.
+    // Relay nodes can validate individual segments without buffering
+    // the full message.
+    required bytes checksum = 5;
+
+    // The pubsub topic this message belongs to.
+    required string topic_id = 6;
+
+    // SHA-256 digest of the full original message for end-to-end
+    // integrity verification after reassembly.
+    required bytes group_hash = 7;
+}
+
+// Extension registration in the ControlExtensions message.
+// When a peer advertises largeMessages=true, it supports sending
+// and receiving SegmentedMessage in the RPC.
+//
+// This would be added to extensions.proto:
+//
+//   message ControlExtensions {
+//       // ... existing fields ...
+//       optional bool largeMessages = 7291853;  // experimental range
+//   }
+//
+//   message RPC {
+//       // ... existing fields ...
+//       repeated SegmentedMessage segments = 7291853;  // experimental range
+//   }
