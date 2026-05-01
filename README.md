@@ -1,4 +1,4 @@
-# Gossipsub 1.4 — Large Message Segmentation POC
+# Gossipsub 1.4 - Large Message Segmentation POC
 
 Proof of concept for the large-message segmentation extension to Gossipsub,
 built as a standalone module that mirrors py-libp2p's architecture.
